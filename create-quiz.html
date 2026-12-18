@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Create Quiz - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="teacher-dashboard.html">Dashboard</a>
+    <a href="create-quiz.html" class="active">Create Quiz</a>
+    <a href="student-management.html">Student Management</a>
+    <a href="all-questions.html">All Questions</a>
+    <a href="student-performance.html">Student Performance</a>
+    <a href="quiz-reports.html">Quiz Reports</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h3>Create Quiz</h3></div>
+    <div id="msg" class="msg"></div>
+
+    <div class="card">
+      <h3>Quiz Details</h3>
+      <div class="grid-2" style="margin-top:14px">
+        <div class="form-group"><label for="title">Quiz Title</label><input type="text" id="title"></div>
+        <div class="form-group"><label for="subject">Subject</label><input type="text" id="subject"></div>
+        <div class="form-group"><label for="className">Class</label><input type="text" id="className"></div>
+        <div class="form-group"><label for="duration">Quiz Duration (minutes)</label><input type="number" id="duration" value="30" min="1"></div>
+        <div class="form-group"><label for="passingMarks">Passing Marks</label><input type="number" id="passingMarks" value="5" min="0"></div>
+        <div class="form-group"><label for="startDate">Start Date</label><input type="date" id="startDate"></div>
+        <div class="form-group"><label for="endDate">End Date</label><input type="date" id="endDate"></div>
+      </div>
+      <div class="form-group"><label for="description">Description</label><textarea id="description" rows="3"></textarea></div>
+      <p class="sub">Total marks are added up automatically from the question marks.</p>
+    </div>
+
+    <div class="card">
+      <h3>Questions</h3>
+      <div id="questions" style="margin-top:14px"></div>
+      <div class="action-row">
+        <button class="btn btn-outline" onclick="addQuestion()">+ Add Question</button>
+        <button class="btn btn-outline" onclick="removeQuestion()">Remove Last Question</button>
+      </div>
+    </div>
+
+    <div class="action-row">
+      <button class="btn btn-outline" onclick="saveQuiz('draft')">Save as Draft</button>
+      <button class="btn" onclick="saveQuiz('published')">Publish Quiz</button>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('teacher'); addQuestion();</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Reports - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="teacher-dashboard.html">Dashboard</a>
+    <a href="create-quiz.html">Create Quiz</a>
+    <a href="all-questions.html">All Questions</a>
+    <a href="student-management.html">Student Management</a>
+    <a href="student-performance.html">Student Performance</a>
+    <a href="quiz-reports.html" class="active">Quiz Reports</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h3>Quiz Reports</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="stats">
+      <div class="card"><div class="stat-num" id="rAttempts">0</div><div class="stat-label">Total Attempts</div></div>
+      <div class="card"><div class="stat-num" id="rAverage">0%</div><div class="stat-label">Average Score</div></div>
+      <div class="card"><div class="stat-num" id="rPassRate">0%</div><div class="stat-label">Pass Rate</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <h3>Quiz-wise Report</h3>
+      <table style="margin-top:12px">
+        <thead><tr><th>Quiz</th><th>Attempts</th><th>Average</th><th>Highest</th><th>Lowest</th><th>Passed</th><th>Failed</th></tr></thead>
+        <tbody id="quizRows"></tbody>
+      </table>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <h3>Student-wise Report</h3>
+      <table style="margin-top:12px">
+        <thead><tr><th>Student</th><th>Quizzes Attempted</th><th>Average</th></tr></thead>
+        <tbody id="studentReportRows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('teacher'); showQuizReports();</script>
+</body>
+</html>

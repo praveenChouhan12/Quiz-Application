@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Performance - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="student-dashboard.html">Dashboard</a>
+    <a href="all-quizzes.html">All Quizzes</a>
+    <a href="my-results.html">My Results</a>
+    <a href="my-performance.html" class="active">My Performance</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h3>My Performance</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="stats">
+      <div class="card"><div class="stat-num" id="avgPercent">0%</div><div class="stat-label">Average Percentage</div></div>
+      <div class="card"><div class="stat-num" id="bestScore">0%</div><div class="stat-label">Best Score</div></div>
+      <div class="card"><div class="stat-num" id="attemptCount">0</div><div class="stat-label">Quizzes Attempted</div></div>
+    </div>
+    <div class="card">
+      <h3>Subject-wise Performance</h3>
+      <div id="subjectBars" style="margin-top:14px"></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <h3>Quiz History</h3>
+      <table style="margin-top:14px">
+        <thead><tr><th>Quiz</th><th>Score</th><th>Date</th></tr></thead>
+        <tbody id="quizHistory"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('student'); showMyPerformance();</script>
+</body>
+</html>

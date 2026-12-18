@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Attempt Quiz - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="container">
+  <div class="topbar">
+    <h3>QuizHub</h3>
+    <a href="student-dashboard.html">Back to Dashboard</a>
+  </div>
+
+  <div class="card" id="quizBox">
+    <div class="quiz-head">
+      <strong id="qNumber"></strong>
+      <span class="timer">Time left: <span id="timer">--:--</span></span>
+    </div>
+    <h2 id="qText" class="question-text"></h2>
+
+    <div class="options">
+      <button class="option-btn" id="optA" onclick="chooseAnswer('A')"></button>
+      <button class="option-btn" id="optB" onclick="chooseAnswer('B')"></button>
+      <button class="option-btn" id="optC" onclick="chooseAnswer('C')"></button>
+      <button class="option-btn" id="optD" onclick="chooseAnswer('D')"></button>
+    </div>
+
+    <div id="qNav" class="nav-row"></div>
+
+    <div class="action-row">
+      <button class="btn btn-outline" onclick="prevQuestion()">Previous</button>
+      <button class="btn" onclick="nextQuestion()">Next</button>
+    </div>
+    <button class="btn btn-danger submit-btn" onclick="confirmSubmit()">Submit Quiz</button>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('student'); startAttempt();</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Performance - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="teacher-dashboard.html">Dashboard</a>
+    <a href="create-quiz.html">Create Quiz</a>
+    <a href="all-questions.html">All Questions</a>
+    <a href="student-management.html">Student Management</a>
+    <a href="student-performance.html" class="active">Student Performance</a>
+    <a href="quiz-reports.html">Quiz Reports</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+
+  <main class="main">
+    <div class="topbar"><h3>Student Performance</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="card">
+      <div class="form-group"><label for="studentSelect">Choose a student</label>
+        <select id="studentSelect" onchange="showStudentPerformance()"></select></div>
+    </div>
+    <div class="stats">
+      <div class="card"><div class="stat-num" id="spTotal">0</div><div class="stat-label">Total Marks</div></div>
+      <div class="card"><div class="stat-num" id="spObtained">0</div><div class="stat-label">Obtained Marks</div></div>
+      <div class="card"><div class="stat-num" id="spAverage">0%</div><div class="stat-label">Average %</div></div>
+      <div class="card"><div class="stat-num" id="spHighest">0%</div><div class="stat-label">Highest Score</div></div>
+      <div class="card"><div class="stat-num" id="spLowest">0%</div><div class="stat-label">Lowest Score</div></div>
+      <div class="card"><div class="stat-num" id="spPassFail">0 / 0</div><div class="stat-label">Pass / Fail</div></div>
+      <div class="card"><div class="stat-num" id="spCorrectWrong">0 / 0</div><div class="stat-label">Correct / Incorrect</div></div>
+    </div>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Quiz</th><th>Total</th><th>Obtained</th><th>%</th><th>Correct</th><th>Incorrect</th><th>Status</th></tr></thead>
+        <tbody id="spRows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('teacher'); loadStudentPerformance();</script>
+</body>
+</html>

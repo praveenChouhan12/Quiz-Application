@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Results - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="student-dashboard.html">Dashboard</a>
+    <a href="all-quizzes.html">All Quizzes</a>
+    <a href="my-results.html" class="active">My Results</a>
+    <a href="my-performance.html">My Performance</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h3>My Results</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="card" style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr><th>Quiz</th><th>Total Marks</th><th>Obtained</th><th>%</th><th>Correct</th><th>Incorrect</th><th>Status</th><th>Date</th></tr>
+        </thead>
+        <tbody id="resultRows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('student'); showMyResults();</script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leaderboard - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="student-dashboard.html">Dashboard</a>
+    <a href="all-quizzes.html">All Quizzes</a>
+    <a href="my-results.html">My Results</a>
+    <a href="my-performance.html">My Performance</a>
+    <a href="leaderboard.html" class="active">Leaderboard</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h3>Leaderboard</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="card" style="overflow-x:auto">
+      <p class="sub">Ranked by total marks obtained. Your row is highlighted.</p>
+      <table>
+        <thead><tr><th>Rank</th><th>Student</th><th>Quizzes</th><th>Total Marks</th><th>Average %</th></tr></thead>
+        <tbody id="leaderRows"></tbody>
+      </table>
+    </div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('student'); showLeaderboard();</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="auth-page">
+  <div class="auth-card">
+    <h1>Welcome back</h1>
+    <p class="sub">Log in to your QuizHub account</p>
+
+    <div id="msg" class="msg"></div>
+
+    <form onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input type="email" id="email" required>
+      </div>
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="password-row">
+          <input type="password" id="password" required>
+          <button type="button" class="toggle-pass" onclick="togglePassword('password', this)">Show</button>
+        </div>
+      </div>
+      <div class="row-between">
+        <label><input type="checkbox" id="remember"> Remember Me</label>
+        <a href="#" onclick="alert('Demo only: password reset is not available.'); return false;">Forgot Password?</a>
+      </div>
+      <button type="submit" class="btn" style="width:100%">Login</button>
+    </form>
+
+    <p class="auth-links">New here? <a href="register.html">Create an account</a></p>
+  </div>
+</div>
+<script src="js/auth.js"></script>
+</body>
+</html>

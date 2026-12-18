@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>All Quizzes - QuizHub</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar">
+    <h2>QuizHub</h2>
+    <a href="student-dashboard.html">Dashboard</a>
+    <a href="all-quizzes.html" class="active">All Quizzes</a>
+    <a href="my-results.html">My Results</a>
+    <a href="my-performance.html">My Performance</a>
+    <a href="leaderboard.html">Leaderboard</a>
+    <a href="announcements.html">Announcements</a>
+    <a href="profile.html">My Profile</a>
+    <a href="settings.html">Settings</a>
+    <a href="#" onclick="logout(); return false;">Logout</a>
+  </aside>
+  <main class="main">
+    <div class="topbar"><h3>All Quizzes</h3><span>Welcome, <strong id="userName"></strong></span></div>
+    <div class="card">
+      <div class="grid-2">
+        <div class="form-group"><label for="searchBox">Search by title</label><input type="text" id="searchBox" oninput="showAllQuizzes()"></div>
+        <div class="form-group"><label for="subjectFilter">Subject</label><select id="subjectFilter" onchange="showAllQuizzes()"></select></div>
+      </div>
+    </div>
+    <div id="quizList"></div>
+  </main>
+</div>
+<script src="js/auth.js"></script>
+<script src="js/quiz.js"></script>
+<script>requireLogin('student'); loadAllQuizzesPage();</script>
+</body>
+</html>
